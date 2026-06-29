@@ -1,2 +1,10 @@
+# Live credentials — never commit
 token.json
 .env
+
+# Python build / cache artifacts
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
