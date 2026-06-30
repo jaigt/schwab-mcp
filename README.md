@@ -41,6 +41,44 @@ Account-scoped tools accept an `account` argument: a **nickname** (`"Roth IRA"`)
 **trailing account-number digits** (`"123"`), or `"all"`. Account hashes and full
 numbers are never exposed.
 
+## Request a Schwab developer app
+
+Before anything else you need API credentials (an **app key** and **app secret**)
+from Schwab's developer portal. This is a separate account from your brokerage
+login, and app approval is **manual** — budget a few days.
+
+1. **Create a developer account** at [developer.schwab.com](https://developer.schwab.com/).
+   This login is distinct from the one you use for your Schwab brokerage accounts.
+   When prompted for a profile, choose **Individual Developer**.
+
+2. **Create an app:** Dashboard → **Apps** → **Create App**.
+
+3. **Select the API product.** For this server, choose **Accounts and Trading
+   Production** — it grants access to both account data and market data. (You can
+   also select **Market Data Production**, but Accounts and Trading covers
+   everything this server uses.) Despite the "Trading" name, this server only ever
+   makes read-only calls.
+
+4. **Set the order limit** if asked — `120` is a fine default.
+
+5. **Enter an app name and description**, then set the **Callback URL** to:
+
+   ```
+   https://127.0.0.1:8182
+   ```
+
+   It must be HTTPS and match what you put in `.env` **exactly** — scheme, host,
+   port, and no trailing slash. `https://127.0.0.1:8182` is the recommended value
+   for local use and is what the bootstrap script below expects.
+
+6. **Submit and wait for approval.** The app first shows up as **"Approved -
+   Pending"** — don't be fooled, it is *not* usable yet. Wait until the status
+   becomes **"Ready For Use"** (typically 1–3 business days).
+
+7. **Copy your credentials.** Once the app is ready, open it in the dashboard and
+   copy the **App Key** (consumer key) and **App Secret**. You'll paste these into
+   `.env` in the next step. Treat the secret like a password.
+
 ## Setup
 
 ```bash
